@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kernow Carpet Doctor — Cornwall's Friendly Cleaning Specialists</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #2e9e6b;
+  --green-light: #3dbd82;
+  --green-pale: #e8f8f1;
+  --green-mid: #c2ead7;
+  --sky: #4ab3d8;
+  --sky-light: #e6f5fb;
+  --white: #ffffff;
+  --off-white: #f7fdf9;
+  --text: #1a2e24;
+  --mid: #3d5c4a;
+  --muted: #7a9e8a;
+  --border: #d0ead9;
+  --shadow: rgba(46,158,107,0.12);
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.95); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border); padding: 1rem 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 2px 20px rgba(46,158,107,0.07);
+}
+.nav-logo { display: flex; align-items: center; gap: 0.7rem; }
+.logo-icon {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--green), var(--green-light));
+  display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+.logo-text { font-weight: 800; font-size: 1.05rem; color: var(--text); line-height: 1.1; }
+.logo-text span { color: var(--muted); display: block; font-size: 0.68rem; font-weight: 500; }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a { text-decoration: none; color: var(--mid); font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--green); }
+.nav-cta {
+  background: var(--green); color: white; border: none;
+  padding: 0.6rem 1.5rem; border-radius: 50px; font-family: inherit;
+  font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: all 0.3s;
+  box-shadow: 0 4px 14px var(--shadow); text-decoration: none; display: inline-block;
+}
+.nav-cta:hover { background: var(--green-light); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  padding: 9rem 5% 6rem;
+  background: linear-gradient(150deg, #f0fdf7 0%, var(--green-pale) 45%, var(--sky-light) 100%);
+  position: relative; overflow: hidden; min-height: 95vh;
+  display: flex; align-items: center;
+}
+.blob { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+.b1 { width: 550px; height: 550px; background: rgba(46,158,107,0.11); top: -150px; right: -80px; }
+.b2 { width: 380px; height: 380px; background: rgba(74,179,216,0.09); bottom: -80px; left: 3%; }
+.b3 { width: 280px; height: 280px; background: rgba(61,189,130,0.07); top: 45%; right: 30%; }
+
+.hero-inner {
+  display: grid; grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%;
+  position: relative; z-index: 2;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: white; border: 1px solid var(--border); border-radius: 50px;
+  padding: 0.35rem 1rem; font-size: 0.78rem; font-weight: 600; color: var(--green);
+  margin-bottom: 1.5rem; box-shadow: 0 2px 10px var(--shadow);
+  animation: fadeUp 0.6s ease both;
+}
+.tag-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+h1 {
+  font-family: 'Lora', serif; font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+  font-weight: 600; line-height: 1.15; color: var(--text);
+  margin-bottom: 1.2rem; animation: fadeUp 0.7s 0.1s ease both;
+}
+h1 em { font-style: italic; color: var(--green); }
+.hero-sub {
+  font-size: 1.05rem; color: var(--mid); line-height: 1.8; max-width: 480px;
+  margin-bottom: 2.2rem; animation: fadeUp 0.7s 0.2s ease both;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.7s 0.3s ease both; }
+.btn-main {
+  background: var(--green); color: white; padding: 0.95rem 2.1rem; border-radius: 50px;
+  font-weight: 700; font-size: 0.95rem; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  transition: all 0.3s; box-shadow: 0 6px 20px var(--shadow);
+}
+.btn-main:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 10px 28px var(--shadow); }
+.btn-outline {
+  background: white; color: var(--green); border: 2px solid var(--green-mid);
+  padding: 0.95rem 2.1rem; border-radius: 50px; font-weight: 600; font-size: 0.95rem;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s;
+}
+.btn-outline:hover { border-color: var(--green); background: var(--green-pale); }
+.hero-trust {
+  display: flex; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap;
+  animation: fadeUp 0.7s 0.4s ease both;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 0.45rem;
+  font-size: 0.82rem; color: var(--muted); font-weight: 500;
+}
+.check-ico { color: var(--green); font-size: 0.75rem; }
+
+/* HERO VISUAL */
+.hero-visual { animation: fadeUp 0.8s 0.2s ease both; display: flex; flex-direction: column; gap: 1rem; }
+.hero-card-main {
+  background: white; border-radius: 22px; padding: 1.8rem;
+  box-shadow: 0 24px 60px rgba(46,158,107,0.14); border: 1px solid var(--border);
+}
+.hc-top { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.4rem; }
+.hc-avatar {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), var(--sky));
+  display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+}
+.hc-name { font-weight: 700; font-size: 1rem; color: var(--text); }
+.hc-role { font-size: 0.75rem; color: var(--muted); margin-top: 1px; }
+.hc-badge {
+  margin-left: auto; background: var(--green-pale); color: var(--green);
+  padding: 0.28rem 0.75rem; border-radius: 50px; font-size: 0.7rem; font-weight: 700;
+}
+.hc-services { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+.hc-service {
+  background: var(--off-white); border-radius: 10px; padding: 0.65rem 0.85rem;
+  font-size: 0.8rem; font-weight: 500; color: var(--mid);
+  display: flex; align-items: center; gap: 0.45rem; border: 1px solid var(--border);
+}
+.hero-cards-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.hero-mini-card {
+  background: white; border-radius: 18px; padding: 1.3rem;
+  box-shadow: 0 8px 24px rgba(46,158,107,0.10); border: 1px solid var(--border);
+  text-align: center;
+}
+.hmc-num { font-family: 'Lora', serif; font-size: 2.2rem; font-weight: 600; color: var(--green); line-height: 1; }
+.hmc-label { font-size: 0.7rem; color: var(--muted); margin-top: 0.3rem; font-weight: 500; }
+.stars-sm { display: flex; gap: 2px; justify-content: center; margin-bottom: 0.2rem; }
+.s { color: #f5a623; font-size: 0.88rem; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* WAVE */
+.wave { line-height: 0; }
+.wave svg { display: block; width: 100%; }
+
+/* SECTIONS */
+section { padding: 6rem 5%; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: var(--green-pale); color: var(--green); border-radius: 50px;
+  padding: 0.3rem 1rem; font-size: 0.73rem; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Lora', serif; font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 600; color: var(--text); line-height: 1.2; margin-bottom: 0.8rem;
+}
+.section-title em { font-style: italic; color: var(--green); }
+.section-sub { color: var(--muted); font-size: 1rem; line-height: 1.75; max-width: 520px; }
+.section-header { margin-bottom: 3.5rem; }
+
+/* SERVICES */
+#services { background: var(--off-white); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+.service-card {
+  background: white; border-radius: 20px; padding: 2rem;
+  border: 1px solid var(--border); transition: all 0.35s; position: relative; overflow: hidden;
+}
+.service-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--sky));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.35s;
+}
+.service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px var(--shadow); border-color: var(--green-mid); }
+.service-card:hover::after { transform: scaleX(1); }
+.service-emoji { font-size: 2.2rem; margin-bottom: 1.2rem; display: block; }
+.service-name { font-weight: 700; font-size: 1.1rem; color: var(--text); margin-bottom: 0.6rem; }
+.service-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+.service-more { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--green); font-size: 0.82rem; font-weight: 600; margin-top: 1.2rem; transition: gap 0.2s; }
+.service-card:hover .service-more { gap: 0.6rem; }
+
+/* WHY */
+#why { background: white; }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; }
+.why-visual-box {
+  background: linear-gradient(135deg, var(--green-pale), var(--sky-light));
+  border-radius: 24px; padding: 2.5rem; border: 1px solid var(--border);
+  position: relative; display: flex; flex-direction: column; gap: 1rem;
+}
+.why-big { font-family: 'Lora', serif; font-size: 7rem; font-weight: 600; color: var(--green); opacity: 0.1; position: absolute; top: 0.5rem; right: 1.5rem; line-height: 1; }
+.why-item {
+  background: white; border-radius: 16px; padding: 1.2rem 1.4rem;
+  display: flex; align-items: flex-start; gap: 1rem;
+  border: 1px solid var(--border); box-shadow: 0 4px 14px var(--shadow);
+}
+.wi-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--green-pale); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.wi-title { font-weight: 700; font-size: 0.9rem; color: var(--text); margin-bottom: 0.2rem; }
+.wi-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+.why-points { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+.why-point { display: flex; align-items: flex-start; gap: 0.8rem; }
+.wp-check {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--green-pale);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px; color: var(--green); font-size: 0.68rem; font-weight: 800;
+}
+.wp-text { font-size: 0.92rem; color: var(--mid); line-height: 1.65; }
+.wp-text strong { color: var(--text); font-weight: 700; }
+
+/* REVIEWS */
+#reviews { background: var(--off-white); }
+.reviews-top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem; margin-bottom: 3rem; }
+.rating-pill {
+  background: white; border: 1px solid var(--border); border-radius: 20px;
+  padding: 1.4rem 2rem; display: flex; align-items: center; gap: 1.5rem;
+  box-shadow: 0 8px 24px var(--shadow);
+}
+.rp-num { font-family: 'Lora', serif; font-size: 3.5rem; font-weight: 600; color: var(--green); line-height: 1; }
+.rp-stars { display: flex; gap: 3px; margin-bottom: 0.2rem; }
+.rp-star { color: #f5a623; font-size: 1rem; }
+.rp-label { font-size: 0.73rem; color: var(--muted); font-weight: 500; }
+.rp-divider { width: 1px; height: 48px; background: var(--border); }
+.rp-text { font-size: 0.84rem; color: var(--mid); line-height: 1.6; max-width: 150px; font-weight: 500; }
+
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.review-card {
+  background: white; border-radius: 20px; padding: 2rem;
+  border: 1px solid var(--border); transition: all 0.3s;
+}
+.review-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px var(--shadow); }
+.rev-stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+.rs { color: #f5a623; font-size: 0.9rem; }
+.review-text {
+  font-size: 0.92rem; color: var(--mid); line-height: 1.8;
+  font-style: italic; font-family: 'Lora', serif; margin-bottom: 1.5rem;
+}
+.review-text::before { content: '\201C'; color: var(--green); font-size: 1.6rem; line-height: 0; vertical-align: -0.5rem; margin-right: 2px; }
+.rev-footer { display: flex; align-items: center; gap: 0.8rem; }
+.rev-av {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-light), var(--sky));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.9rem; color: white; flex-shrink: 0;
+}
+.rev-name { font-weight: 700; font-size: 0.88rem; color: var(--text); }
+.rev-type { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
+.g-badge { margin-left: auto; display: flex; align-items: center; gap: 0.3rem; font-size: 0.7rem; color: var(--muted); font-weight: 500; }
+.g-g { width: 18px; height: 18px; background: white; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.65rem; color: #4285F4; }
+
+/* PROCESS */
+#process { background: white; }
+.process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+.process-step {
+  text-align: center; padding: 2.2rem 1.5rem; border-radius: 20px;
+  border: 1px solid var(--border); background: var(--off-white); transition: all 0.3s;
+}
+.process-step:hover { background: white; box-shadow: 0 12px 32px var(--shadow); transform: translateY(-4px); }
+.ps-num {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), var(--green-light));
+  color: white; font-weight: 800; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.3rem; box-shadow: 0 6px 16px var(--shadow);
+}
+.ps-title { font-weight: 700; font-size: 1rem; color: var(--text); margin-bottom: 0.6rem; }
+.ps-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+/* CTA */
+#contact {
+  background: linear-gradient(140deg, #1f8459 0%, var(--green) 50%, #2b9cd4 100%);
+  color: white; text-align: center; padding: 7rem 5%;
+  position: relative; overflow: hidden;
+}
+#contact::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.2' fill='rgba(255,255,255,0.07)'/%3E%3C/svg%3E");
+}
+.contact-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+.contact-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 50px; padding: 0.35rem 1rem;
+  font-size: 0.78rem; font-weight: 600; color: white; margin-bottom: 1.5rem;
+}
+.contact-title { font-family: 'Lora', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; line-height: 1.2; margin-bottom: 1rem; }
+.contact-sub { font-size: 1.05rem; opacity: 0.88; margin-bottom: 2.5rem; line-height: 1.7; }
+.contact-phone {
+  display: inline-block; font-family: 'Lora', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 600; color: white;
+  text-decoration: none; margin-bottom: 2.2rem;
+  padding: 0.6rem 2rem; background: rgba(255,255,255,0.12);
+  border-radius: 50px; border: 1px solid rgba(255,255,255,0.25); transition: all 0.3s;
+}
+.contact-phone:hover { background: rgba(255,255,255,0.22); transform: scale(1.02); }
+.contact-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-white {
+  background: white; color: var(--green); border: none;
+  padding: 0.95rem 2rem; border-radius: 50px; font-family: inherit;
+  font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.3s;
+  text-decoration: none; display: inline-block;
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.btn-wout {
+  background: transparent; color: white; border: 2px solid rgba(255,255,255,0.4);
+  padding: 0.95rem 2rem; border-radius: 50px; font-family: inherit;
+  font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.3s;
+  text-decoration: none; display: inline-block;
+}
+.btn-wout:hover { border-color: white; background: rgba(255,255,255,0.1); }
+.contact-info-row { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem; }
+.ci { font-size: 0.82rem; opacity: 0.75; display: flex; align-items: center; gap: 0.4rem; }
+
+/* FOOTER */
+footer {
+  background: var(--text); padding: 2.5rem 5%;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;
+}
+.footer-logo { display: flex; align-items: center; gap: 0.7rem; }
+.fl-icon { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--green), var(--green-light)); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.fl-text { font-weight: 700; font-size: 0.95rem; color: white; }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { text-decoration: none; color: rgba(255,255,255,0.45); font-size: 0.82rem; transition: color 0.2s; }
+.footer-links a:hover { color: var(--green-light); }
+.footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.28); }
+
+/* SCROLL REVEAL */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media(max-width:880px){
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .why-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  nav { padding: 1rem 4%; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">🧹</div>
+    <div class="logo-text">
+      Kernow Carpet Doctor
+      <span>Cornwall's Cleaning Specialists</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#why">Why Us</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="tel:+447383057697" class="nav-cta">📞 Call Now</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag"><div class="tag-dot"></div> ⭐ 5.0 on Google · Trusted across Cornwall</div>
+      <h1>Clean Carpets,<br><em>Happy Homes</em></h1>
+      <p class="hero-sub">Friendly, professional carpet and upholstery cleaning across Cornwall. Kieran brings expert technique, honest advice, and results that speak for themselves.</p>
+      <div class="hero-actions">
+        <a href="tel:+447383057697" class="btn-main">📞 Get a Free Quote</a>
+        <a href="#services" class="btn-outline">See Services ↓</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><span class="check-ico">✔</span> Free no-obligation quotes</div>
+        <div class="trust-item"><span class="check-ico">✔</span> Fully insured</div>
+        <div class="trust-item"><span class="check-ico">✔</span> 100% satisfaction</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="hc-top">
+          <div class="hc-avatar">👨‍🔧</div>
+          <div>
+            <div class="hc-name">Kieran</div>
+            <div class="hc-role">Your Local Carpet Doctor</div>
+          </div>
+          <div class="hc-badge">✅ Available</div>
+        </div>
+        <div class="hc-services">
+          <div class="hc-service">🧹 Carpet Deep Clean</div>
+          <div class="hc-service">🛋️ Upholstery</div>
+          <div class="hc-service">🚐 Caravan Clean</div>
+          <div class="hc-service">🔬 Stain Removal</div>
+        </div>
+      </div>
+      <div class="hero-cards-row">
+        <div class="hero-mini-card">
+          <div class="stars-sm"><span class="s">★</span><span class="s">★</span><span class="s">★</span><span class="s">★</span><span class="s">★</span></div>
+          <div class="hmc-num">5.0</div>
+          <div class="hmc-label">Google Rating</div>
+        </div>
+        <div class="hero-mini-card">
+          <div class="hmc-num" style="font-size:1.6rem;margin-top:0.4rem">6 Years</div>
+          <div class="hmc-label">Oldest Stain Removed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WAVE -->
+<div class="wave" style="background:var(--off-white)">
+  <svg viewBox="0 0 1440 64" preserveAspectRatio="none" height="64">
+    <path d="M0,32 C360,64 1080,0 1440,32 L1440,0 L0,0 Z" fill="#f0fdf7"/>
+  </svg>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-label">✨ Services</div>
+    <h2 class="section-title">Everything Your Home <em>Deserves</em></h2>
+    <p class="section-sub">From deeply embedded dirt to stubborn old stains — Kieran has the tools and know-how to bring any surface back to life.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-emoji">🧹</span>
+      <div class="service-name">Carpet Deep Clean</div>
+      <p class="service-desc">Professional hot water extraction removes embedded dirt, allergens, and bacteria from root to tip. Your carpets emerge looking and smelling fresh.</p>
+      <div class="service-more">Find out more →</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-emoji">🛋️</span>
+      <div class="service-name">Upholstery Cleaning</div>
+      <p class="service-desc">Sofas, armchairs, and velvet upholstery carefully restored. Kieran uses the right method for every fabric — safe, effective, and beautifully clean.</p>
+      <div class="service-more">Find out more →</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-emoji">🚐</span>
+      <div class="service-name">Caravan & Motorhome</div>
+      <p class="service-desc">Full interior carpet and upholstery cleaning for caravans and motorhomes. Get back on the road with a fresh, spotless living space.</p>
+      <div class="service-more">Find out more →</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-emoji">🔬</span>
+      <div class="service-name">Specialist Stain Removal</div>
+      <p class="service-desc">Science-led stain treatment tackles marks that have resisted conventional cleaning for years. If it can be removed, Kieran will remove it.</p>
+      <div class="service-more">Find out more →</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-grid">
+    <div>
+      <div class="section-label">💚 Why Choose Us</div>
+      <h2 class="section-title">A Cleaner You Can <em>Trust</em></h2>
+      <p class="section-sub">Kieran isn't just a cleaner — he's a friendly local professional who explains exactly what he's doing and why. No jargon, no surprises.</p>
+      <div class="why-points">
+        <div class="why-point reveal">
+          <div class="wp-check">✓</div>
+          <div class="wp-text"><strong>Explains the science</strong> — Kieran walks you through products and methods so you always feel informed and comfortable.</div>
+        </div>
+        <div class="why-point reveal">
+          <div class="wp-check">✓</div>
+          <div class="wp-text"><strong>Honest, upfront pricing</strong> — no hidden fees, no upsells. You get a fair quote and that's what you pay.</div>
+        </div>
+        <div class="why-point reveal">
+          <div class="wp-check">✓</div>
+          <div class="wp-text"><strong>Real results guaranteed</strong> — he's removed stains left untouched for over 6 years. Nothing is too tough.</div>
+        </div>
+        <div class="why-point reveal">
+          <div class="wp-check">✓</div>
+          <div class="wp-text"><strong>Locally loved in Cornwall</strong> — 5 reviews, 5 stars. Every single customer comes back.</div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual-box reveal">
+      <div class="why-big">5★</div>
+      <div class="why-item">
+        <div class="wi-icon">🎯</div>
+        <div>
+          <div class="wi-title">Precision Cleaning</div>
+          <div class="wi-desc">Every job assessed individually with the right technique for each material.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="wi-icon">💬</div>
+        <div>
+          <div class="wi-title">Clear Communication</div>
+          <div class="wi-desc">Kieran keeps you updated and explains every step — no guesswork, ever.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="wi-icon">🌿</div>
+        <div>
+          <div class="wi-title">Safe & Responsible</div>
+          <div class="wi-desc">Products chosen to be safe for families, children, and pets alike.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-top">
+    <div>
+      <div class="section-label">⭐ Customer Reviews</div>
+      <h2 class="section-title">What Our Customers <em>Say</em></h2>
+    </div>
+    <div class="rating-pill reveal">
+      <div class="rp-num">5.0</div>
+      <div>
+        <div class="rp-stars"><span class="rp-star">★</span><span class="rp-star">★</span><span class="rp-star">★</span><span class="rp-star">★</span><span class="rp-star">★</span></div>
+        <div class="rp-label">5 Google Reviews</div>
+      </div>
+      <div class="rp-divider"></div>
+      <div class="rp-text">Perfect score — every single review</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="rev-stars"><span class="rs">★</span><span class="rs">★</span><span class="rs">★</span><span class="rs">★</span><span class="rs">★</span></div>
+      <p class="review-text">Kieran is a true professional. He communicated so well before and during his visits, explaining the science of his cleaning. My carpets plus my velvet sofa look fab. Kieran is honest and does a great job. I thoroughly recommend Kernow Carpet Doctor.</p>
+      <div class="rev-footer">
+        <div class="rev-av">K</div>
+        <div><div class="rev-name">Verified Customer</div><div class="rev-type">Carpet & Sofa Clean</div></div>
+        <div class="g-badge"><div class="g-g">G</div> Google</div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="rev-stars"><span class="rs">★</span><span class="rs">★</span><span class="rs">★</span><span class="rs">★</span><span class="rs">★</span></div>
+      <p class="review-text">Kieran is such a lovely guy who takes great pride in his work. We are very happy with the outcome of our carpets — he even got a stain out that we had tried to remove for 6 years! We would highly recommend.</p>
+      <div class="rev-footer">
+        <div class="rev-av">V</div>
+        <div><div class="rev-name">Verified Customer</div><div class="rev-type">Carpet Cleaning</div></div>
+        <div class="g-badge"><div class="g-g">G</div> Google</div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="rev-stars"><span class="rs">★</span><span class="rs">★</span><span class="rs">★</span><span class="rs">★</span><span class="rs">★</span></div>
+      <p class="review-text">Excellent service. Keiran is very professional and takes a pride in his work. He explains everything that he is doing and I shall certainly call on him for future carpet and upholstery cleaning. Five stars.</p>
+      <div class="rev-footer">
+        <div class="rev-av">E</div>
+        <div><div class="rev-name">Verified Customer</div><div class="rev-type">Carpet & Upholstery</div></div>
+        <div class="g-badge"><div class="g-g">G</div> Google</div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="rev-stars"><span class="rs">★</span><span class="rs">★</span><span class="rs">★</span><span class="rs">★</span><span class="rs">★</span></div>
+      <p class="review-text">Really knowledgeable and very professional. Kieran did a full caravan carpet and upholstery clean — we are really happy with the results. Will definitely use again.</p>
+      <div class="rev-footer">
+        <div class="rev-av">C</div>
+        <div><div class="rev-name">Verified Customer</div><div class="rev-type">Caravan Clean</div></div>
+        <div class="g-badge"><div class="g-g">G</div> Google</div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="rev-stars"><span class="rs">★</span><span class="rs">★</span><span class="rs">★</span><span class="rs">★</span><span class="rs">★</span></div>
+      <p class="review-text">Excellent service at a very reasonable price. Kieran is professional, punctual, and thorough — the results speak for themselves. Highly recommended to anyone in Cornwall.</p>
+      <div class="rev-footer">
+        <div class="rev-av">R</div>
+        <div><div class="rev-name">Verified Customer</div><div class="rev-type">Carpet Cleaning</div></div>
+        <div class="g-badge"><div class="g-g">G</div> Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" style="background:white">
+  <div class="section-header" style="text-align:center">
+    <div class="section-label" style="margin:0 auto 1rem">🔄 How It Works</div>
+    <h2 class="section-title">Simple, Stress-Free <em>Booking</em></h2>
+    <p class="section-sub" style="margin:0 auto">Getting your carpets cleaned has never been easier.</p>
+  </div>
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="ps-num">1</div>
+      <div class="ps-title">Get in Touch</div>
+      <p class="ps-desc">Call or message Kieran for a friendly chat. He'll ask a few simple questions and give you an honest quote — no pressure, no obligation.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="ps-num">2</div>
+      <div class="ps-title">Book a Visit</div>
+      <p class="ps-desc">Choose a time that suits you. Kieran operates Monday to Saturday across Bude and Cornwall — flexible to fit your schedule.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="ps-num">3</div>
+      <div class="ps-title">Deep Clean</div>
+      <p class="ps-desc">Kieran arrives on time, assesses your carpets, pre-treats stains, and carries out a thorough professional clean with industry-grade equipment.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="ps-num">4</div>
+      <div class="ps-title">Enjoy the Results</div>
+      <p class="ps-desc">Walk back into fresher, brighter carpets. Kieran checks you're happy before leaving — that's the Kernow Carpet Doctor promise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-badge">📍 Serving Bude & All of Cornwall</div>
+    <h2 class="contact-title">Ready for Fresher Carpets?</h2>
+    <p class="contact-sub">Give Kieran a call today — he's friendly, honest, and will give you a straightforward quote with no obligation.</p>
+    <a href="tel:+447383057697" class="contact-phone">+44 7383 057697</a>
+    <div class="contact-btns">
+      <a href="tel:+447383057697" class="btn-white">📞 Call Kieran Now</a>
+      <a href="https://maps.app.goo.gl/UMsoh9J7U2rwjrTn9" target="_blank" class="btn-wout">📍 Find on Google Maps</a>
+    </div>
+    <div class="contact-info-row">
+      <div class="ci">📍 8 Treleven Rd, Bude EX23 8RZ</div>
+      <div class="ci">🕐 Mon–Sat · 9:00am – 4:00pm</div>
+      <div class="ci">✅ Free, no-obligation quotes</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="fl-icon">🧹</div>
+    <div class="fl-text">Kernow Carpet Doctor</div>
+  </div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+447383057697">+44 7383 057697</a>
+  </div>
+  <div class="footer-copy">© 2025 Kernow Carpet Doctor · Bude, Cornwall</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
